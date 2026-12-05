@@ -6,11 +6,15 @@ Entry for make.fun's **"One Line, No Mercy: Roast Your Wi-Fi"** bounty ($2, 5 pa
 
 ## The line
 
-> My Wi-Fi shows full bars, then drops the moment anything matters — a coward in a strong-signal costume, buffering my life one frozen face at a time.
+> My Wi-Fi shows full bars, then dies the moment anything matters — a coward in a strong-signal costume, buffering my life one frozen face at a time.
 
-148 characters, one line — inside the 180-character limit. It hits all three
+147 characters, one line — inside the 180-character limit. It hits all three
 betrayals the brief names: the dropout at the worst moment, the lie of full
 bars, and the buffering that freezes you mid-sentence.
+
+Second-pass revision (5 Dec ~23:44 WIB): sharpened "drops" to "dies" for a
+harder hit, and `main.py` now also rejects double spaces and reads
+`/output/roast.txt` back to confirm it holds exactly the intended line.
 
 ## How it works
 
