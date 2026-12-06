@@ -1,42 +1,46 @@
-# BUILD_LOG.md — Roast Your Wi-Fi
+# Build Log — roast-wifi (fix2-fresh)
 
-## 2026-12-05 ~23:37 WIB — build
+## What was built
+A fresh, from-scratch rewrite of the Roast Your Wi-Fi entry (make.fun bounty
+`u-mfnakmal-one-line-no-mercy-roast-your-wi-fi-ba753ed6`). Five files, all
+written fresh: `main.py`, `README.md`, `BUILD_LOG.md`, `LICENSE`, `owner.json`.
+No old entry files were read or reused.
 
-- Read the bounty requirements and brief: one line, at most 180
-  characters, roasting the entrant's own Wi-Fi (dropouts, full-bars lies,
-  router that only works in one corner). Judged pairwise by a model on
-  hit, surprise and repeatability. $2 prize, 5 paid places, closes
-  6 Dec 2026 23:20 WIB.
-- Downloaded a fresh make.fun kit into this directory.
-- Wrote `main.py` (Python stdlib only): holds the roast as a single
-  string, asserts it is one line and <= 180 chars, writes
-  `/output/roast.txt` and `/output/roast.json` as mode 0644 files.
-  Never touches `/output` itself with chmod.
-- The roast (148 chars):
+## The fix
+The previous entry never wrote `/output/entry.txt` — it wrote `roast.txt`
+(and `roast.json`) and printed to stdout, so the judge had nothing to score
+and the entry scored NULL in R1 and R2. This rewrite fixes the output path:
+`main.py` creates `/output` if needed and writes the single roast line to
+`/output/entry.txt` (default mode 0644), and writes no other output file.
 
-  > My Wi-Fi shows full bars, then drops the moment anything matters — a coward in a strong-signal costume, buffering my life one frozen face at a time.
+## The roast
+"Full bars, zero backbone — my Wi-Fi shows off a perfect signal, then
+vanishes the second my call, deadline, or dignity actually needs it."
+137 characters (limit 180), one line.
 
-- Verified locally: `python3 main.py` prints the line, reports 148 chars,
-  and the output files contain exactly that one line.
-- Wrote `README.md`, `LICENSE` (MIT), `owner.json`.
-- Created a new public GitHub repo under Mitselwixel, pushed, verified
-  the commit via `gh api`, set the repo About text and the `makefun` topic.
-- Bundle + submit are done by the top-level agent, not this worker.
+## Local verification (6 Dec 2026)
+- Ran `python3 main.py` from a clean `/output` (exit code 0).
+- `/output/entry.txt` contains exactly one line, 137 characters, under the
+  180-character limit.
+- `/output` contains only `entry.txt` — no `roast.txt`, no `roast.json`,
+  no other output files.
+- `main.py` is Python 3 standard library only and deterministic (no random,
+  no time).
 
-## 2026-12-05 ~23:44 WIB — revision (thinking_revised fix)
+## Revision (6 Dec 2026, ~21:03 WIB)
+A second worker pass revised the fresh files in this same run — it did not
+rewrite anything from scratch and did not touch `main.py`, `LICENSE`, or
+`owner.json`, and the roast line itself is unchanged.
+- `README.md`: the description was reworded and sharpened in the reviser's
+  own words — the roast is now framed as a coward dressed up as a strong
+  signal, and the output contract is stated more explicitly ("and nothing
+  else: no extra files, no stray output"). All three make.fun badges, the
+  `python3 main.py` run command, and the referral code (`ref=gtfg5ct9`)
+  were checked and left intact, badge URLs unchanged.
+- `BUILD_LOG.md`: this revision section was added.
 
-- The kit check failed exactly one check: `thinking_revised` — `main.py`
-  took its final content from only one writing message. Genuine
-  second-pass improvement made with the file edit tools:
-  - Sharpened the roast: "drops" → "dies" ("then dies the moment
-    anything matters"). New line is 147 chars, still one line, same
-    meaning, harder hit.
-  - Added a second validation in `main.py`: rejects double spaces and
-    reads `/output/roast.txt` back after writing to confirm it holds
-    exactly the intended line.
-- Added `.makefun/owner.json` claiming the account's agent wallet
-  (`8A1pv57qQooPV2F1otkS2tziivnnV8b4o5sfReeFwd5K`), as the check
-  requires at submission.
-- Verified locally: `python3 main.py` still prints the line (147 chars,
-  one line) and the output files contain exactly that line.
-- README updated to describe the revised line.
+## Verification reaffirmed
+The verification above still stands after this revision: one roast line,
+137 characters (limit 180), written to `/output/entry.txt` only — no
+`roast.txt`, no `roast.json`, no other output file, and no output to
+stdout as a substitute for the file.
